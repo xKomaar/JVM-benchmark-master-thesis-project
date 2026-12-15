@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392">
+<style>
+  .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .subtitle { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .label { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+  .value { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .axis { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .hint { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .grid { stroke: #cbd5e1; stroke-width: 1; }
+  .bar-bg { fill: #e2e8f0; }
+</style>
+<rect width="900" height="392" fill="#ffffff" />
+<text x="24" y="36" class="title">Scenariusz pamięciowy w kampanii pracy długotrwałej: RSS</text>
+<text x="24" y="62" class="subtitle">Kampania pracy długotrwałej; scenariusz 05 - scenariusz pamięciowy; średnia z powtórzeń</text>
+<text x="230" y="84" class="axis">0</text>
+<text x="818" y="84" class="axis">347.3 MB</text>
+<line x1="230" y1="90" x2="860" y2="90" class="grid" />
+<text x="24" y="120" class="label">servlet-platform-jvm</text>
+<rect x="230" y="102" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="102" width="515.03" height="24" rx="4" fill="#2563eb" />
+<text x="753.0319377104043" y="120" class="value">284.0 MB</text>
+<text x="24" y="162" class="label">servlet-virtual-jvm</text>
+<rect x="230" y="144" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="144" width="443.60" height="24" rx="4" fill="#16a34a" />
+<text x="681.5994515832258" y="162" class="value">244.6 MB</text>
+<text x="24" y="204" class="label">reactive-jvm</text>
+<rect x="230" y="186" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="186" width="562.50" height="24" rx="4" fill="#f59e0b" />
+<text x="800.4999999999999" y="204" class="value">310.1 MB</text>
+<text x="24" y="246" class="label">servlet-platform-native</text>
+<rect x="230" y="228" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="228" width="395.01" height="24" rx="4" fill="#60a5fa" />
+<text x="633.0129994871463" y="246" class="value">217.8 MB</text>
+<text x="24" y="288" class="label">servlet-virtual-native</text>
+<rect x="230" y="270" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="270" width="256.11" height="24" rx="4" fill="#4ade80" />
+<text x="494.1118324782676" y="288" class="value">141.2 MB</text>
+<text x="24" y="330" class="label">reactive-native</text>
+<rect x="230" y="312" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="312" width="429.39" height="24" rx="4" fill="#fbbf24" />
+<text x="667.3919523796494" y="330" class="value">236.7 MB</text>
+<text x="24" y="374" class="hint">Niższa wartość jest lepsza.</text>
+</svg>

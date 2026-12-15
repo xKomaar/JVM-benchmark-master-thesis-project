@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1124" height="562" viewBox="0 0 1124 562">
+<style>
+  .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .subtitle { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .label { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+  .value { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .axis { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .hint { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .grid { stroke: #cbd5e1; stroke-width: 1; }
+  .bar-bg { fill: #e2e8f0; }
+</style>
+<rect width="1124" height="562" fill="#ffffff" />
+<text x="24" y="36" class="title">BD we/wy: wpływ liczby wątków obsługi na przepustowość</text>
+<text x="24" y="62" class="subtitle">Kampania kontrolna skalowania liczby wątków obsługi; scenariusz 02 - BD we/wy; średnia z powtórzeń</text>
+<line x1="88" y1="486" x2="864" y2="486" class="grid" />
+<line x1="88" y1="92" x2="88" y2="486" class="grid" />
+<text x="88" y="532" class="axis">liczba wątków obsługi Tomcata</text>
+<text x="24" y="490" class="axis">0 żąd./s</text>
+<text x="24" y="96" class="axis">427.3 żąd./s</text>
+<text x="729" y="532" class="axis">40.00</text>
+<line x1="88.00" y1="92" x2="88.00" y2="486" class="grid" opacity="0.55" />
+<text x="80.00" y="508" class="axis">5.000</text>
+<line x1="198.86" y1="92" x2="198.86" y2="486" class="grid" opacity="0.55" />
+<text x="190.86" y="508" class="axis">10.00</text>
+<line x1="420.57" y1="92" x2="420.57" y2="486" class="grid" opacity="0.55" />
+<text x="412.57" y="508" class="axis">20.00</text>
+<line x1="864.00" y1="92" x2="864.00" y2="486" class="grid" opacity="0.55" />
+<text x="856.00" y="508" class="axis">40.00</text>
+<polyline points="88.00,397.98 198.86,310.15 420.57,143.39 864.00,145.52" fill="none" stroke="#2563eb" stroke-width="3" />
+<circle cx="88.00" cy="397.98" r="6" fill="#2563eb" />
+<text x="96.00" y="389.98" class="value">95.45</text>
+<circle cx="198.86" cy="310.15" r="6" fill="#2563eb" />
+<text x="206.86" y="302.15" class="value">190.7</text>
+<circle cx="420.57" cy="143.39" r="6" fill="#2563eb" />
+<text x="428.57" y="135.39" class="value">371.5</text>
+<circle cx="864.00" cy="145.52" r="6" fill="#2563eb" />
+<text x="872.00" y="137.52" class="value">369.2</text>
+<polyline points="88.00,163.56 198.86,161.94 420.57,161.01 864.00,166.71" fill="none" stroke="#16a34a" stroke-width="3" />
+<circle cx="88.00" cy="163.56" r="6" fill="#16a34a" />
+<text x="96.00" y="155.56" class="value">349.7</text>
+<circle cx="198.86" cy="161.94" r="6" fill="#16a34a" />
+<text x="206.86" y="153.94" class="value">351.4</text>
+<circle cx="420.57" cy="161.01" r="6" fill="#16a34a" />
+<text x="428.57" y="153.01" class="value">352.4</text>
+<circle cx="864.00" cy="166.71" r="6" fill="#16a34a" />
+<text x="872.00" y="158.71" class="value">346.2</text>
+<polyline points="88.00,225.18 198.86,214.45 420.57,221.55 864.00,204.46" fill="none" stroke="#f59e0b" stroke-width="3" />
+<circle cx="88.00" cy="225.18" r="6" fill="#f59e0b" />
+<text x="96.00" y="217.18" class="value">282.8</text>
+<circle cx="198.86" cy="214.45" r="6" fill="#f59e0b" />
+<text x="206.86" y="206.45" class="value">294.5</text>
+<circle cx="420.57" cy="221.55" r="6" fill="#f59e0b" />
+<text x="428.57" y="213.55" class="value">286.8</text>
+<circle cx="864.00" cy="204.46" r="6" fill="#f59e0b" />
+<text x="872.00" y="196.46" class="value">305.3</text>
+<circle cx="898" cy="92" r="5" fill="#2563eb" />
+<text x="910" y="96" class="axis">servlet-platform-jvm</text>
+<circle cx="898" cy="116" r="5" fill="#16a34a" />
+<text x="910" y="120" class="axis">servlet-virtual-jvm</text>
+<circle cx="898" cy="140" r="5" fill="#f59e0b" />
+<text x="910" y="144" class="axis">reactive-jvm</text>
+<text x="24" y="546" class="hint">przepustowość [żąd./s]; wyższa wartość jest lepsza.</text>
+</svg>

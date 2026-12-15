@@ -1,0 +1,14 @@
+figure,recommended_use,reason
+figures/startup-ready.svg,główny tekst,Najczytelniejszy wykres czasu gotowości.
+figures/startup-rss.svg,główny tekst,Najczytelniejszy wykres początkowego footprintu RSS.
+figures/db-thread-scarcity-throughput.svg,główny tekst,Pokazuje przewagę VT/reactive przy ograniczonej puli workerów.
+figures/db-thread-scarcity-p95.svg,główny tekst,Uzupełnia throughput o percentyl opóźnień.
+figures/http-fanout-stress-throughput.svg,główny tekst,Najmocniejszy wykres network-bound pod wysokim obciążeniem.
+figures/http-fanout-stress-p95.svg,główny tekst,Pokazuje koszt opóźnień platformowego wariantu HTTP.
+figures/cpu-control-throughput.svg,główny tekst,Kontrola negatywna dla modeli współbieżności w CPU-bound.
+figures/memory-bound-throughput.svg,główny tekst,Pokazuje przewagę JVM/JIT nad Native Image w workloadzie alokacyjnym.
+figures/steady-state-http-throughput.svg,główny tekst lub dyskusja,"Pokazuje, że wniosek HTTP utrzymuje się po dłuższej rozgrzewce."
+figures/steady-state-cpu-throughput.svg,dyskusja,Potwierdza neutralność VT/reactive w CPU-bound po dłuższym pomiarze.
+figures/steady-state-memory-throughput.svg,dyskusja,Potwierdza wniosek o memory-bound po dłuższej pracy.
+figures/ratio-virtual-reactive-vs-platform-dla-i-o.svg,podsumowanie wyników,Syntetyzuje najważniejsze przewagi w I/O.
+figures/ratio-cpu-i-memory-trade-offs.svg,podsumowanie wyników,Syntetyzuje ograniczenia VT i Native Image poza I/O.

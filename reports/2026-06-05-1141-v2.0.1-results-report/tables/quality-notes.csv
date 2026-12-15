@@ -1,0 +1,5 @@
+area,finding,consequence
+Startup Native Image,Część wariantów natywnych ma wysoką zmienność czasu gotowości lub początkowego RSS.,W tekście pracy należy opierać się na medianie i zaznaczyć wpływ stanu hosta/cache.
+Pierwsze powtórzenie startup,Pierwszy repeat RSS wariantów natywnych różni się od mediany kolejnych powtórzeń.,Pierwszy start warto interpretować jako osobną obserwację zimnego środowiska.
+Mixed workload RSS,Szybkie przebiegi mixed-native mają małą liczbę próbek RSS.,"RSS w scenariuszu mixed należy traktować pomocniczo, a nie jako główny dowód footprintu."
+HTTP steady-state reactive-native,Reactive-native w HTTP steady-state ma wysoką zmienność przepustowości.,Ten wariant warto opisać ostrożnie; stabilniejszy jest wniosek o przewadze VT/reactive nad platform.

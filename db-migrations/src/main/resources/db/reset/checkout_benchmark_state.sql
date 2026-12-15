@@ -1,0 +1,19 @@
+DELETE FROM order_items;
+
+DELETE FROM orders;
+
+ALTER SEQUENCE orders_id_seq RESTART WITH 5001;
+
+ALTER SEQUENCE order_items_id_seq RESTART WITH 10001;
+
+UPDATE carts
+SET status = 'OPEN',
+    updated_at = TIMESTAMPTZ '2026-03-01T00:00:00Z'
+WHERE (id BETWEEN 1001 AND 1600)
+   OR (id BETWEEN 2001 AND 5500)
+   OR id IN (1601, 1603);
+
+UPDATE carts
+SET status = 'CLOSED',
+    updated_at = TIMESTAMPTZ '2026-03-01T00:00:00Z'
+WHERE id = 1602;

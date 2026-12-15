@@ -1,0 +1,69 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Java
+*.class
+out/
+
+# Python local artifacts
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+logs/
+**/logs/
+
+# Spring local overrides / secrets
+application-local.yml
+application-local.yaml
+application-local.properties
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Eclipse / STS
+**/.project
+**/.classpath
+**/.settings/
+**/bin/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*~
+
+# Benchmark / profiling outputs
+*.jfr
+benchmark-results/
+results/
+!results/
+results/*
+!results/2026-05-28-1315-benchmark-suite-results.zip
+reports/
+!reports/
+reports/*
+!reports/2026-05-28-1315-benchmark-suite-report/
+!reports/2026-05-28-1315-benchmark-suite-report/**
+!benchmark/results/
+!benchmark/results/run-metadata.template.json
+tmp/
+k6-results/
+
+!results/2026-05-28-2221-benchmark-suite-results.zip
+!reports/2026-05-28-2221-benchmark-suite-report/
+!reports/2026-05-28-2221-benchmark-suite-report/**
+
+!results/2026-06-05-1141-v2.0.1-results.zip
+!reports/2026-06-05-1141-v2.0.1-results-report/
+!reports/2026-06-05-1141-v2.0.1-results-report/**
+reports/**/.DS_Store

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560">
+<style>
+  .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .subtitle { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .label { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+  .value { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .axis { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .hint { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .grid { stroke: #cbd5e1; stroke-width: 1; }
+  .bar-bg { fill: #e2e8f0; }
+</style>
+<rect width="980" height="560" fill="#ffffff" />
+<text x="24" y="36" class="title">Scenariusz pamięciowy: przepustowość względem RSS</text>
+<text x="24" y="62" class="subtitle">Kampania bazowa; scenariusz 05 - scenariusz pamięciowy; średnia z powtórzeń</text>
+<line x1="86" y1="488" x2="770" y2="488" class="grid" />
+<line x1="86" y1="92" x2="86" y2="488" class="grid" />
+<text x="86" y="532" class="axis">140.2 MB</text>
+<text x="720" y="532" class="axis">315.6 MB</text>
+<text x="24" y="492" class="axis">0 żąd./s</text>
+<text x="24" y="96" class="axis">107.0 żąd./s</text>
+<circle cx="663.74" cy="266.57" r="8" fill="#2563eb" opacity="0.9" />
+<text x="673.74" y="270.57" class="value">servlet-platform-jvm</text>
+<circle cx="419.40" cy="143.65" r="8" fill="#16a34a" opacity="0.9" />
+<text x="429.40" y="147.65" class="value">servlet-virtual-jvm</text>
+<circle cx="770.00" cy="285.57" r="8" fill="#f59e0b" opacity="0.9" />
+<text x="780.00" y="289.57" class="value">reactive-jvm</text>
+<circle cx="86.00" cy="420.29" r="8" fill="#60a5fa" opacity="0.9" />
+<text x="96.00" y="424.29" class="value">servlet-platform-native</text>
+<circle cx="97.73" cy="356.50" r="8" fill="#4ade80" opacity="0.9" />
+<text x="107.73" y="360.50" class="value">servlet-virtual-native</text>
+<circle cx="426.33" cy="415.04" r="8" fill="#fbbf24" opacity="0.9" />
+<text x="436.33" y="419.04" class="value">reactive-native</text>
+<circle cx="794" cy="92" r="5" fill="#2563eb" />
+<text x="806" y="96" class="axis">servlet-platform-jvm</text>
+<circle cx="794" cy="116" r="5" fill="#16a34a" />
+<text x="806" y="120" class="axis">servlet-virtual-jvm</text>
+<circle cx="794" cy="140" r="5" fill="#f59e0b" />
+<text x="806" y="144" class="axis">reactive-jvm</text>
+<circle cx="794" cy="164" r="5" fill="#60a5fa" />
+<text x="806" y="168" class="axis">servlet-platform-native</text>
+<circle cx="794" cy="188" r="5" fill="#4ade80" />
+<text x="806" y="192" class="axis">servlet-virtual-native</text>
+<circle cx="794" cy="212" r="5" fill="#fbbf24" />
+<text x="806" y="216" class="axis">reactive-native</text>
+<text x="24" y="544" class="hint">Punkty wyżej i bardziej po lewej są korzystniejsze.</text>
+</svg>

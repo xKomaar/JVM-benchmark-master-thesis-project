@@ -1,0 +1,95 @@
+services:
+  upstream-mock:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/upstream-mock:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-platform-startup:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-platform-startup:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-virtual-startup:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-virtual-startup:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-reactive-startup:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-reactive-startup:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-platform-clean:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-platform-clean:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-virtual-clean:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-virtual-clean:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-reactive-clean:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-reactive-clean:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-platform:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-platform:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-virtual:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-virtual:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-reactive-benchmark:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-reactive-benchmark:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-platform-startup-native:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-platform-startup-native:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-virtual-startup-native:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-virtual-startup-native:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-reactive-startup-native:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-reactive-startup-native:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-platform-clean-native:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-platform-clean-native:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-virtual-clean-native:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-virtual-clean-native:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-reactive-clean-native:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-reactive-clean-native:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-platform-native:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-platform-native:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-servlet-virtual-native:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-servlet-virtual-native:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}
+
+  app-reactive-native:
+    build: !reset null
+    image: ${IMAGE_REGISTRY:-ghcr.io/michalniebrzydowski/thesis-bench}/app-reactive-native:${IMAGE_TAG:?Set IMAGE_TAG, e.g. v0.3.0}
+    pull_policy: ${REGISTRY_PULL_POLICY:-missing}

@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: app-reactive
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.r2dbc.autoconfigure.R2dbcAutoConfiguration
+  http:
+    codecs:
+      max-in-memory-size: 64MB
+  main:
+    web-application-type: reactive
+
+server:
+  port: 8081
+
+app:
+  mode: reactive
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

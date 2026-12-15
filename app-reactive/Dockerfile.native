@@ -1,0 +1,50 @@
+# syntax=docker/dockerfile:1.7
+
+FROM ghcr.io/graalvm/native-image-community:25 AS build
+
+ARG SPRING_PROFILES_ACTIVE=""
+
+WORKDIR /workspace
+
+COPY gradlew gradlew
+COPY gradlew.bat gradlew.bat
+COPY settings.gradle.kts settings.gradle.kts
+COPY build.gradle.kts build.gradle.kts
+COPY gradle.properties gradle.properties
+COPY gradle gradle
+COPY common-contracts common-contracts
+COPY common-domain common-domain
+COPY common-scenarios common-scenarios
+COPY app-reactive app-reactive
+
+RUN chmod +x gradlew
+RUN mkdir -p app-servlet db-migrations upstream-mock jmh-bench
+RUN --mount=type=cache,target=/root/.gradle \
+    run_native_compile() { \
+      if [ -n "$SPRING_PROFILES_ACTIVE" ]; then \
+        SPRING_PROFILES_ACTIVE="$SPRING_PROFILES_ACTIVE" ./gradlew --no-daemon :app-reactive:nativeCompile; \
+      else \
+        ./gradlew --no-daemon :app-reactive:nativeCompile; \
+      fi; \
+    }; \
+    attempt=1; \
+    until run_native_compile; do \
+      if [ "$attempt" -ge 3 ]; then \
+        exit 1; \
+      fi; \
+      echo "Gradle nativeCompile failed on attempt $attempt/3; retrying in 10s..." >&2; \
+      attempt=$((attempt + 1)); \
+      sleep 10; \
+    done
+
+FROM ubuntu:24.04
+
+WORKDIR /app
+
+COPY --from=build /workspace/app-reactive/build/native/nativeCompile/app-reactive app-reactive
+
+RUN chmod +x /app/app-reactive
+
+EXPOSE 8081
+
+ENTRYPOINT ["/app/app-reactive"]

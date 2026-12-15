@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="498" viewBox="0 0 990 498">
+<style>
+  .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .subtitle { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .label { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+  .value { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .axis { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .hint { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .grid { stroke: #cbd5e1; stroke-width: 1; }
+  .bar-bg { fill: #e2e8f0; }
+</style>
+<rect width="990" height="498" fill="#ffffff" />
+<text x="24" y="36" class="title">Ilorazy: wątki wirtualne i model reaktywny względem platformowego dla we/wy</text>
+<text x="24" y="62" class="subtitle">Kampania kontrolna oraz kampania wysokiego obciążenia; scenariusze 02-03 - BD we/wy i komunikacja HTTP; ilorazy średnich z powtórzeń</text>
+<line x1="441.18" y1="84" x2="441.18" y2="456" stroke="#0f172a" stroke-width="1" stroke-dasharray="4 4" />
+<text x="447.18" y="84" class="axis">1.0x</text>
+<text x="24" y="120" class="label">BD we/wy, ograniczone wątki obsługi: wątki wirtualn…</text>
+<rect x="390" y="102" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="102" width="96.93" height="24" rx="4" fill="#2563eb" />
+<text x="494.932990903701" y="120" class="value">1.894x</text>
+<text x="24" y="164" class="label">BD we/wy, ograniczone wątki obsługi: model reaktywn…</text>
+<rect x="390" y="146" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="146" width="85.92" height="24" rx="4" fill="#2563eb" />
+<text x="483.92350478139826" y="164" class="value">1.679x</text>
+<text x="24" y="208" class="label">BD we/wy, ograniczone wątki obsługi: wątki wirtualn…</text>
+<rect x="390" y="190" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="190" width="98.79" height="24" rx="4" fill="#2563eb" />
+<text x="496.7893937265389" y="208" class="value">1.930x</text>
+<text x="24" y="252" class="label">BD we/wy, ograniczone wątki obsługi: model reaktywn…</text>
+<rect x="390" y="234" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="234" width="85.34" height="24" rx="4" fill="#2563eb" />
+<text x="483.3355280268286" y="252" class="value">1.667x</text>
+<text x="24" y="296" class="label">Komunikacja HTTP, wysokie obciążenie: wątki wirtual…</text>
+<rect x="390" y="278" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="278" width="372.09" height="24" rx="4" fill="#2563eb" />
+<text x="770.0870518811722" y="296" class="value">7.271x</text>
+<text x="24" y="340" class="label">Komunikacja HTTP, wysokie obciążenie: model reaktyw…</text>
+<rect x="390" y="322" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="322" width="255.06" height="24" rx="4" fill="#2563eb" />
+<text x="653.0641865400013" y="340" class="value">4.984x</text>
+<text x="24" y="384" class="label">Komunikacja HTTP, wysokie obciążenie: wątki wirtual…</text>
+<rect x="390" y="366" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="366" width="508.93" height="24" rx="4" fill="#2563eb" />
+<text x="906.9285714285713" y="384" class="value">9.944x</text>
+<text x="24" y="428" class="label">Komunikacja HTTP, wysokie obciążenie: model reaktyw…</text>
+<rect x="390" y="410" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="410" width="360.28" height="24" rx="4" fill="#2563eb" />
+<text x="758.2834846662581" y="428" class="value">7.040x</text>
+<text x="24" y="480" class="hint">Linia 1.0x oznacza brak różnicy.</text>
+</svg>

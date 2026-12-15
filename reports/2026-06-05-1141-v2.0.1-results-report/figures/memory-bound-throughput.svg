@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392">
+<style>
+  .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .subtitle { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .label { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+  .value { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .axis { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .hint { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .grid { stroke: #cbd5e1; stroke-width: 1; }
+  .bar-bg { fill: #e2e8f0; }
+</style>
+<rect width="900" height="392" fill="#ffffff" />
+<text x="24" y="36" class="title">Scenariusz pamięciowy w kampanii bazowej: przepustowość</text>
+<text x="24" y="62" class="subtitle">Kampania bazowa; scenariusz 05 - scenariusz pamięciowy; średnia z powtórzeń</text>
+<text x="230" y="84" class="axis">0</text>
+<text x="818" y="84" class="axis">104.2 żąd./s</text>
+<line x1="230" y1="90" x2="860" y2="90" class="grid" />
+<text x="24" y="120" class="label">servlet-platform-jvm</text>
+<rect x="230" y="102" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="102" width="361.72" height="24" rx="4" fill="#2563eb" />
+<text x="599.7171904582622" y="120" class="value">59.81 żąd./s</text>
+<text x="24" y="162" class="label">servlet-virtual-jvm</text>
+<rect x="230" y="144" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="144" width="562.50" height="24" rx="4" fill="#16a34a" />
+<text x="800.4999999999999" y="162" class="value">93.00 żąd./s</text>
+<text x="24" y="204" class="label">reactive-jvm</text>
+<rect x="230" y="186" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="186" width="330.68" height="24" rx="4" fill="#f59e0b" />
+<text x="568.6799874399305" y="204" class="value">54.67 żąd./s</text>
+<text x="24" y="246" class="label">servlet-platform-native</text>
+<rect x="230" y="228" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="228" width="110.61" height="24" rx="4" fill="#60a5fa" />
+<text x="348.60839652895527" y="246" class="value">18.29 żąd./s</text>
+<text x="24" y="288" class="label">servlet-virtual-native</text>
+<rect x="230" y="270" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="270" width="214.80" height="24" rx="4" fill="#4ade80" />
+<text x="452.80367224228075" y="288" class="value">35.52 żąd./s</text>
+<text x="24" y="330" class="label">reactive-native</text>
+<rect x="230" y="312" width="630" height="24" rx="4" class="bar-bg" />
+<rect x="230" y="312" width="119.17" height="24" rx="4" fill="#fbbf24" />
+<text x="357.174085771424" y="330" class="value">19.70 żąd./s</text>
+<text x="24" y="374" class="hint">Wyższa wartość jest lepsza.</text>
+</svg>

@@ -1,0 +1,69 @@
+{
+  "campaign": {
+    "id": "2026-03-28-campaign",
+    "runId": "scenario-03-http-fanout-servlet-platform-jvm-repeat-01",
+    "repeat": 1
+  },
+  "scenario": "scenario-03-http-fanout",
+  "variant": {
+    "application": "app-servlet",
+    "runtime": "jvm",
+    "concurrencyModel": "platform",
+    "profiles": [
+      "dev",
+      "platform"
+    ],
+    "composeService": "app-servlet-platform"
+  },
+  "environment": {
+    "cpuLimit": "1.0",
+    "memoryLimit": "768m",
+    "tomcatWorkerThreads": 20,
+    "jdbcPoolMaxSize": 10,
+    "r2dbcPoolMaxSize": null,
+    "reactiveServerIoWorkerCount": null,
+    "reactiveWorkloadSchedulerParallelism": null,
+    "upstreamTransport": "jdk-http-client-http1.1",
+    "upstreamConnectTimeoutMs": 3000,
+    "jvmGc": "G1",
+    "jvmJavaToolOptions": "-XX:+UseG1GC",
+    "jvmXms": "not-set",
+    "jvmXmx": "not-set",
+    "jvmRuntimeBaseImage": "eclipse-temurin:25-jre",
+    "nativeBuildStrategy": null,
+    "nativeBuilderImage": null,
+    "nativeRuntimeBaseImage": null,
+    "imageSource": "local-build",
+    "imageRegistry": null,
+    "imageTag": null
+  },
+  "generator": {
+    "mode": null,
+    "warmup": "15s",
+    "duration": "60s",
+    "vus": 50,
+    "iterations": null,
+    "warmupVus": 5,
+    "warmupIterations": null,
+    "maxDuration": null,
+    "warmupMaxDuration": null,
+    "env": {
+      "TARGET_BASE_URL": "http://localhost:8080",
+      "WARMUP_SECONDS": "15",
+      "TEST_SECONDS": "60",
+      "WARMUP_VUS": "5",
+      "VUS": "50"
+    }
+  },
+  "artifacts": {
+    "startupResult": null,
+    "k6Summary": "results/2026-03-28-campaign/scenario-03-http-fanout/servlet-platform-jvm/repeat-01/k6-summary.json",
+    "steadyStateMemorySummary": "results/2026-03-28-campaign/scenario-03-http-fanout/servlet-platform-jvm/repeat-01/memory-summary.json",
+    "steadyStateMemorySamples": "results/2026-03-28-campaign/scenario-03-http-fanout/servlet-platform-jvm/repeat-01/memory-samples.csv"
+  },
+  "run": {
+    "commit": "PUT_GIT_SHA_HERE",
+    "executedAt": "2026-03-28T10:00:00+01:00",
+    "notes": "Warmup and test settings identical across variants."
+  }
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392">
+<style>
+  .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .subtitle { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .label { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+  .value { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .axis { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .hint { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .grid { stroke: #cbd5e1; stroke-width: 1; }
+  .bar-bg { fill: #e2e8f0; }
+</style>
+<rect width="900" height="392" fill="#ffffff" />
+<text x="24" y="36" class="title">BD we/wy: p95 opóźnień przy ograniczonej liczbie wątków obsługi: rozrzut powtórzeń</text>
+<text x="24" y="62" class="subtitle">Kampania kontrolna ograniczonej liczby wątków obsługi; scenariusz 02 - BD we/wy; średnia i rozrzut z powtórzeń</text>
+<line x1="230" y1="90" x2="860" y2="90" class="grid" />
+<text x="24" y="118" class="label">servlet-platform-jvm</text>
+<line x1="789.03" y1="114" x2="792.50" y2="114" stroke="#94a3b8" stroke-width="2" />
+<circle cx="789.03" cy="109.00" r="5" fill="#2563eb" opacity="0.85" />
+<circle cx="790.10" cy="114.00" r="5" fill="#2563eb" opacity="0.85" />
+<circle cx="792.50" cy="119.00" r="5" fill="#2563eb" opacity="0.85" />
+<circle cx="790.54" cy="114" r="7" fill="#0f172a" />
+<text x="802.50" y="118" class="value">śr. 296.7 ms</text>
+<text x="24" y="160" class="label">servlet-virtual-jvm</text>
+<line x1="762.36" y1="156" x2="771.82" y2="156" stroke="#94a3b8" stroke-width="2" />
+<circle cx="762.36" cy="151.00" r="5" fill="#16a34a" opacity="0.85" />
+<circle cx="768.28" cy="156.00" r="5" fill="#16a34a" opacity="0.85" />
+<circle cx="771.82" cy="161.00" r="5" fill="#16a34a" opacity="0.85" />
+<circle cx="767.49" cy="156" r="7" fill="#0f172a" />
+<text x="781.82" y="160" class="value">śr. 284.5 ms</text>
+<text x="24" y="202" class="label">reactive-jvm</text>
+<line x1="654.21" y1="198" x2="676.19" y2="198" stroke="#94a3b8" stroke-width="2" />
+<circle cx="654.21" cy="193.00" r="5" fill="#f59e0b" opacity="0.85" />
+<circle cx="666.40" cy="198.00" r="5" fill="#f59e0b" opacity="0.85" />
+<circle cx="676.19" cy="203.00" r="5" fill="#f59e0b" opacity="0.85" />
+<circle cx="665.60" cy="198" r="7" fill="#0f172a" />
+<text x="686.19" y="202" class="value">śr. 230.6 ms</text>
+<text x="24" y="244" class="label">servlet-platform-native</text>
+<line x1="746.14" y1="240" x2="750.18" y2="240" stroke="#94a3b8" stroke-width="2" />
+<circle cx="746.14" cy="235.00" r="5" fill="#60a5fa" opacity="0.85" />
+<circle cx="747.03" cy="240.00" r="5" fill="#60a5fa" opacity="0.85" />
+<circle cx="750.18" cy="245.00" r="5" fill="#60a5fa" opacity="0.85" />
+<circle cx="747.78" cy="240" r="7" fill="#0f172a" />
+<text x="760.18" y="244" class="value">śr. 274.1 ms</text>
+<text x="24" y="286" class="label">servlet-virtual-native</text>
+<line x1="731.86" y1="282" x2="734.96" y2="282" stroke="#94a3b8" stroke-width="2" />
+<circle cx="731.86" cy="277.00" r="5" fill="#4ade80" opacity="0.85" />
+<circle cx="733.42" cy="282.00" r="5" fill="#4ade80" opacity="0.85" />
+<circle cx="734.96" cy="287.00" r="5" fill="#4ade80" opacity="0.85" />
+<circle cx="733.41" cy="282" r="7" fill="#0f172a" />
+<text x="744.96" y="286" class="value">śr. 266.5 ms</text>
+<text x="24" y="328" class="label">reactive-native</text>
+<line x1="589.80" y1="324" x2="592.63" y2="324" stroke="#94a3b8" stroke-width="2" />
+<circle cx="589.80" cy="319.00" r="5" fill="#fbbf24" opacity="0.85" />
+<circle cx="592.52" cy="324.00" r="5" fill="#fbbf24" opacity="0.85" />
+<circle cx="592.63" cy="329.00" r="5" fill="#fbbf24" opacity="0.85" />
+<circle cx="591.65" cy="324" r="7" fill="#0f172a" />
+<text x="602.63" y="328" class="value">śr. 191.4 ms</text>
+<text x="24" y="374" class="hint">Czarny punkt oznacza średnią.</text>
+</svg>

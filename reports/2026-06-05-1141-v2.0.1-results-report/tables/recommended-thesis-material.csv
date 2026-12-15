@@ -1,0 +1,13 @@
+material,recommendation,reason
+baseline: scenario-01..06,pokazać w głównym tekście,Podstawowa macierz porównawcza JVM/native oraz platform/virtual/reactive.
+startup-summary + startup-control,pokazać w głównym tekście,Najczytelniejszy wynik Native Image: krótszy czas gotowości i niższy początkowy RSS.
+db-thread-scarcity,pokazać w głównym tekście,"Izoluje warunki, w których blokujące DB I/O ogranicza pula platformowych workerów."
+db-thread-scaling + db-pool-scaling,pokazać w dyskusji wyników,"Wyjaśnia, kiedy przewaga virtual/reactive wynika z workerów, a kiedy zanika przez DB pool."
+http-fanout-stress + http-scaling,pokazać w głównym tekście,Najmocniej pokazuje wpływ modeli współbieżności w obciążeniu zdominowanym oczekiwaniem HTTP.
+cpu-control + steady-state CPU,pokazać syntetycznie,Kontrola negatywna: modele współbieżności nie zwiększają dostępnej mocy CPU.
+memory-bound + memory-control + steady-state memory,pokazać w głównym tekście i omówić ostrożnie,Pokazuje przewagę JVM/JIT nad Native Image oraz nieoczekiwaną przewagę VT pod współbieżnością.
+steady-state HTTP/CPU/memory,pokazać jako kontrolę usług długotrwałych,"Sprawdza, czy główne zależności utrzymują się po 120s rozgrzewki i 300s pomiaru."
+mixed-baseline + mixed-stress,pokazać syntetycznie,"Scenariusz realistyczny jest pomocniczy, bo łączy kilka mechanizmów naraz."
+JMH,"krótka wzmianka, pełna tabela w załączniku","Referencja dla czystej pracy CPU, ale nie zastępuje testu aplikacyjnego."
+pinning,załącznik albo eksperyment dodatkowy,"Java 21 legacy probe potwierdza pinning dla sync-bad, a Java 25 pozostaje bez zdarzeń dla synchronizacji."
+"calibration, runs.csv, raw logs",nie eksponować w głównym tekście,"Artefakty odtwarzalności i kontroli jakości, nie właściwe wyniki badawcze."

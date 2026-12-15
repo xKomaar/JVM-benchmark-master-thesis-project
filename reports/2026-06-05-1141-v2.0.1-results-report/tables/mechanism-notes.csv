@@ -1,0 +1,7 @@
+control,observed_signal,interpretation
+startup-control,platform ready=15.28x; virtual ready=15.45x; reactive ready=16.22x; platform RSS=3.785x; virtual RSS=3.662x; reactive RSS=4.209x,Kontrola z pięcioma powtórzeniami potwierdza przewagę Native Image w czasie gotowości i początkowym RSS.
+db-thread-scaling,"5=3.663x, 10=1.843x, 20=0.949x, 40=0.938x",Przewaga VT jest największa przy małej liczbie workerów i znika po usunięciu tego ograniczenia.
+db-pool-scaling,"5=0.988x, 10=0.981x, 20=0.935x","Gdy wspólnym ograniczeniem jest pula DB, zmiana modelu wątków nie daje trwałej przewagi."
+http-scaling,"VT/platform: 10=2.988x, 25=4.582x, 50=5.122x; reactive/platform: 10=3.267x, 25=4.807x, 50=5.011x","Platformowy wariant nasyca się przy blokującym oczekiwaniu HTTP, natomiast VT i reactive utrzymują większą przepustowość."
+memory-control,"1=1.001x, 2=1.356x, 5=1.243x, 10=1.410x",Przy VUS=1 VT i platform są praktycznie równe; przewaga VT pojawia się dopiero przy współbieżności.
+steady-state,"HTTP VT/platform JVM=7.637x, HTTP reactive/platform JVM=8.975x, CPU VT/platform JVM=1.001x, memory native/JVM platform=0.263x, memory VT/platform JVM=1.369x",Dłuższa rozgrzewka i pomiar nie unieważniają głównych wniosków z kampanii bazowych i kontrolnych.

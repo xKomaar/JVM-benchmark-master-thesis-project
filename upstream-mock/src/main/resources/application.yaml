@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: upstream-mock
+
+server:
+  port: 8082

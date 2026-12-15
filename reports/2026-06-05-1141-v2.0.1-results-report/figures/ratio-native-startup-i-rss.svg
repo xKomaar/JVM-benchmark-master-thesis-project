@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="410" viewBox="0 0 990 410">
+<style>
+  .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .subtitle { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .label { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+  .value { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .axis { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .hint { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .grid { stroke: #cbd5e1; stroke-width: 1; }
+  .bar-bg { fill: #e2e8f0; }
+</style>
+<rect width="990" height="410" fill="#ffffff" />
+<text x="24" y="36" class="title">Ilorazy: zimny start i RSS dla GraalVM Native Image</text>
+<text x="24" y="62" class="subtitle">Kampania bazowa; scenariusz 01 - zimny start; iloraz median z powtórzeń</text>
+<line x1="421.42" y1="84" x2="421.42" y2="368" stroke="#0f172a" stroke-width="1" stroke-dasharray="4 4" />
+<text x="427.42" y="84" class="axis">1.0x</text>
+<text x="24" y="120" class="label">servlet-platform: JVM ready / Native ready</text>
+<rect x="390" y="102" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="102" width="495.40" height="24" rx="4" fill="#2563eb" />
+<text x="893.3995338415821" y="120" class="value">15.77x</text>
+<text x="24" y="164" class="label">servlet-platform: JVM RSS / Native RSS</text>
+<rect x="390" y="146" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="146" width="118.45" height="24" rx="4" fill="#2563eb" />
+<text x="516.4499582472358" y="164" class="value">3.770x</text>
+<text x="24" y="208" class="label">servlet-virtual: JVM ready / Native ready</text>
+<rect x="390" y="190" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="190" width="468.99" height="24" rx="4" fill="#2563eb" />
+<text x="866.9878858290028" y="208" class="value">14.93x</text>
+<text x="24" y="252" class="label">servlet-virtual: JVM RSS / Native RSS</text>
+<rect x="390" y="234" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="234" width="114.92" height="24" rx="4" fill="#2563eb" />
+<text x="512.9249774060619" y="252" class="value">3.658x</text>
+<text x="24" y="296" class="label">reactive: JVM ready / Native ready</text>
+<rect x="390" y="278" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="278" width="508.93" height="24" rx="4" fill="#2563eb" />
+<text x="906.9285714285713" y="296" class="value">16.20x</text>
+<text x="24" y="340" class="label">reactive: JVM RSS / Native RSS</text>
+<rect x="390" y="322" width="570" height="24" rx="4" class="bar-bg" />
+<rect x="390" y="322" width="134.89" height="24" rx="4" fill="#2563eb" />
+<text x="532.8894165876119" y="340" class="value">4.293x</text>
+<text x="24" y="392" class="hint">Linia 1.0x oznacza brak różnicy.</text>
+</svg>

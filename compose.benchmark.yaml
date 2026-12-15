@@ -1,0 +1,61 @@
+services:
+  postgres:
+    cpus: 1.0
+    mem_limit: 1024m
+  upstream-mock:
+    cpus: 1.0
+    mem_limit: 512m
+  app-servlet-platform-startup:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-virtual-startup:
+    cpus: 1.0
+    mem_limit: 768m
+  app-reactive-startup:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-platform-clean:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-virtual-clean:
+    cpus: 1.0
+    mem_limit: 768m
+  app-reactive-clean:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-platform:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-virtual:
+    cpus: 1.0
+    mem_limit: 768m
+  app-reactive-benchmark:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-platform-startup-native:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-virtual-startup-native:
+    cpus: 1.0
+    mem_limit: 768m
+  app-reactive-startup-native:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-platform-clean-native:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-virtual-clean-native:
+    cpus: 1.0
+    mem_limit: 768m
+  app-reactive-clean-native:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-platform-native:
+    cpus: 1.0
+    mem_limit: 768m
+  app-servlet-virtual-native:
+    cpus: 1.0
+    mem_limit: 768m
+  app-reactive-native:
+    cpus: 1.0
+    mem_limit: 768m

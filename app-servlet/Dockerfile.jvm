@@ -1,0 +1,41 @@
+# syntax=docker/dockerfile:1.7
+
+FROM eclipse-temurin:25-jdk AS build
+
+WORKDIR /workspace
+
+COPY gradlew gradlew
+COPY gradlew.bat gradlew.bat
+COPY settings.gradle.kts settings.gradle.kts
+COPY build.gradle.kts build.gradle.kts
+COPY gradle.properties gradle.properties
+COPY gradle gradle
+COPY common-contracts common-contracts
+COPY common-domain common-domain
+COPY common-scenarios common-scenarios
+COPY app-servlet app-servlet
+
+RUN chmod +x gradlew
+RUN mkdir -p app-reactive db-migrations upstream-mock jmh-bench
+RUN --mount=type=cache,target=/root/.gradle \
+    attempt=1; \
+    until ./gradlew --no-daemon :app-servlet:bootJar; do \
+      if [ "$attempt" -ge 3 ]; then \
+        exit 1; \
+      fi; \
+      echo "Gradle bootJar failed on attempt $attempt/3; retrying in 10s..." >&2; \
+      attempt=$((attempt + 1)); \
+      sleep 10; \
+    done
+
+FROM eclipse-temurin:25-jre
+
+WORKDIR /app
+
+ENV JAVA_TOOL_OPTIONS="-XX:+UseG1GC"
+
+COPY --from=build /workspace/app-servlet/build/libs/*.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

@@ -1,0 +1,20 @@
+ratio,campaign_kind,scenario,metric,numerator_variant,denominator_variant,value,interpretation
+servlet-platform: JVM ready / Native ready,baseline,scenario-01-startup,ready_ms_median,servlet-platform-native,servlet-platform-jvm,15.766416,Native startup speedup based on median ready time; higher is better.
+servlet-platform: JVM RSS / Native RSS,baseline,scenario-01-startup,startup_rss_mb_median,servlet-platform-native,servlet-platform-jvm,3.769748,Native startup RSS reduction based on median RSS; higher is better.
+servlet-virtual: JVM ready / Native ready,baseline,scenario-01-startup,ready_ms_median,servlet-virtual-native,servlet-virtual-jvm,14.925847,Native startup speedup based on median ready time; higher is better.
+servlet-virtual: JVM RSS / Native RSS,baseline,scenario-01-startup,startup_rss_mb_median,servlet-virtual-native,servlet-virtual-jvm,3.657563,Native startup RSS reduction based on median RSS; higher is better.
+reactive: JVM ready / Native ready,baseline,scenario-01-startup,ready_ms_median,reactive-native,reactive-jvm,16.196986,Native startup speedup based on median ready time; higher is better.
+reactive: JVM RSS / Native RSS,baseline,scenario-01-startup,startup_rss_mb_median,reactive-native,reactive-jvm,4.292944,Native startup RSS reduction based on median RSS; higher is better.
+virtual-jvm / platform-jvm throughput,db-thread-scarcity,scenario-02-db-io,req_s_avg,servlet-virtual-jvm,servlet-platform-jvm,1.894057,Virtual thread throughput gain over platform threads.
+reactive-jvm / platform-jvm throughput,db-thread-scarcity,scenario-02-db-io,req_s_avg,reactive-jvm,servlet-platform-jvm,1.678934,Reactive throughput gain over platform servlet threads.
+virtual-native / platform-native throughput,db-thread-scarcity,scenario-02-db-io,req_s_avg,servlet-virtual-native,servlet-platform-native,1.930331,Virtual thread throughput gain over platform threads in native runtime.
+reactive-native / platform-native throughput,db-thread-scarcity,scenario-02-db-io,req_s_avg,reactive-native,servlet-platform-native,1.667445,Reactive throughput gain over platform servlet threads in native runtime.
+virtual-jvm / platform-jvm throughput,stress,scenario-03-http-fanout,req_s_avg,servlet-virtual-jvm,servlet-platform-jvm,7.270530,Virtual thread throughput gain over platform threads.
+reactive-jvm / platform-jvm throughput,stress,scenario-03-http-fanout,req_s_avg,reactive-jvm,servlet-platform-jvm,4.983919,Reactive throughput gain over platform servlet threads.
+virtual-native / platform-native throughput,stress,scenario-03-http-fanout,req_s_avg,servlet-virtual-native,servlet-platform-native,9.944395,Virtual thread throughput gain over platform threads in native runtime.
+reactive-native / platform-native throughput,stress,scenario-03-http-fanout,req_s_avg,reactive-native,servlet-platform-native,7.039890,Reactive throughput gain over platform servlet threads in native runtime.
+servlet-platform: Native / JVM memory-bound throughput,baseline,scenario-05-memory-bound,req_s_avg,servlet-platform-native,servlet-platform-jvm,0.305787,Native throughput relative to JVM in memory-bound scenario.
+servlet-virtual: Native / JVM memory-bound throughput,baseline,scenario-05-memory-bound,req_s_avg,servlet-virtual-native,servlet-virtual-jvm,0.381873,Native throughput relative to JVM in memory-bound scenario.
+reactive: Native / JVM memory-bound throughput,baseline,scenario-05-memory-bound,req_s_avg,reactive-native,reactive-jvm,0.360391,Native throughput relative to JVM in memory-bound scenario.
+cpu-control virtual-jvm / platform-jvm throughput,cpu-control,scenario-04-cpu-bound,req_s_avg,servlet-virtual-jvm,servlet-platform-jvm,1.002859,CPU-bound control should stay close to 1.0.
+cpu-control reactive-jvm / platform-jvm throughput,cpu-control,scenario-04-cpu-bound,req_s_avg,reactive-jvm,servlet-platform-jvm,1.000001,CPU-bound control should stay close to 1.0.

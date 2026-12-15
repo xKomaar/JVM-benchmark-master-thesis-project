@@ -1,0 +1,13 @@
+scenario,variant,short_source,steady_source,short_req_s,steady_req_s,steady_over_short,short_p95_ms,steady_p95_ms,interpretation
+HTTP fan-out,servlet-platform-jvm,http-scaling (vus=25),steady-state (vus=25),31.376055,32.384421,1.032x,933.838484,826.199439,Dłuższy pomiar potwierdza stabilność relacji z krótkiej serii.
+HTTP fan-out,servlet-virtual-jvm,http-scaling (vus=25),steady-state (vus=25),143.775028,247.332126,1.720x,301.163135,124.314626,Po dłuższej rozgrzewce wariant osiąga wyższą przepustowość niż w krótkiej serii kontrolnej.
+HTTP fan-out,reactive-jvm,http-scaling (vus=25),steady-state (vus=25),150.832080,290.639779,1.927x,289.144498,103.604571,Po dłuższej rozgrzewce wariant osiąga wyższą przepustowość niż w krótkiej serii kontrolnej.
+CPU-bound,servlet-platform-jvm,cpu-control,steady-state (vus=1),1.122995,1.128076,1.005x,916.922681,914.725954,Dłuższy pomiar potwierdza stabilną kontrolę CPU-bound.
+CPU-bound,servlet-virtual-jvm,cpu-control,steady-state (vus=1),1.126206,1.129061,1.003x,916.243295,914.073702,Dłuższy pomiar potwierdza stabilną kontrolę CPU-bound.
+CPU-bound,reactive-jvm,cpu-control,steady-state (vus=1),1.122996,1.127522,1.004x,918.525298,914.270295,Dłuższy pomiar potwierdza stabilną kontrolę CPU-bound.
+CPU-bound,servlet-platform-native,cpu-control,steady-state (vus=1),0.964395,0.961669,0.997x,1059.655566,1063.140000,Dłuższy pomiar potwierdza stabilną kontrolę CPU-bound.
+CPU-bound,servlet-virtual-native,cpu-control,steady-state (vus=1),0.979842,0.979169,0.999x,1045.084605,1046.052693,Dłuższy pomiar potwierdza stabilną kontrolę CPU-bound.
+CPU-bound,reactive-native,cpu-control,steady-state (vus=1),0.961186,0.959506,0.998x,1062.856329,1066.528142,Dłuższy pomiar potwierdza stabilną kontrolę CPU-bound.
+Memory-bound,servlet-platform-jvm,memory-control (vus=5),steady-state (vus=5),71.773688,76.380034,1.064x,109.116404,99.972128,Dłuższy pomiar potwierdza poziom z krótkiej serii dla tego wariantu.
+Memory-bound,servlet-virtual-jvm,memory-control (vus=5),steady-state (vus=5),89.208211,104.536614,1.172x,100.793882,66.866800,"Dłuższa rozgrzewka poprawia wynik względem krótkiej serii, ale relacje między wariantami nadal wymagają interpretacji workloadu alokacyjnego."
+Memory-bound,reactive-jvm,memory-control (vus=5),steady-state (vus=5),57.010594,69.896925,1.226x,176.578071,133.582188,"Dłuższa rozgrzewka poprawia wynik względem krótkiej serii, ale relacje między wariantami nadal wymagają interpretacji workloadu alokacyjnego."

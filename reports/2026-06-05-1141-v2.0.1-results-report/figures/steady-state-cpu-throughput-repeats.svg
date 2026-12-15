@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392">
+<style>
+  .title { font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .subtitle { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .label { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+  .value { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+  .axis { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .hint { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #64748b; }
+  .grid { stroke: #cbd5e1; stroke-width: 1; }
+  .bar-bg { fill: #e2e8f0; }
+</style>
+<rect width="900" height="392" fill="#ffffff" />
+<text x="24" y="36" class="title">Scenariusz procesorowy w kampanii pracy długotrwałej: przepustowość: rozrzut powtórzeń</text>
+<text x="24" y="62" class="subtitle">Kampania pracy długotrwałej; scenariusz 04 - scenariusz procesorowy; średnia i rozrzut z powtórzeń</text>
+<line x1="230" y1="90" x2="860" y2="90" class="grid" />
+<text x="24" y="118" class="label">servlet-platform-jvm</text>
+<line x1="791.46" y1="114" x2="792.24" y2="114" stroke="#94a3b8" stroke-width="2" />
+<circle cx="791.46" cy="109.00" r="5" fill="#2563eb" opacity="0.85" />
+<circle cx="791.79" cy="114.00" r="5" fill="#2563eb" opacity="0.85" />
+<circle cx="792.24" cy="119.00" r="5" fill="#2563eb" opacity="0.85" />
+<circle cx="791.83" cy="114" r="7" fill="#0f172a" />
+<text x="802.24" y="118" class="value">śr. 1.128 żąd./s</text>
+<text x="24" y="160" class="label">servlet-virtual-jvm</text>
+<line x1="792.21" y1="156" x2="792.50" y2="156" stroke="#94a3b8" stroke-width="2" />
+<circle cx="792.21" cy="151.00" r="5" fill="#16a34a" opacity="0.85" />
+<circle cx="792.26" cy="156.00" r="5" fill="#16a34a" opacity="0.85" />
+<circle cx="792.50" cy="161.00" r="5" fill="#16a34a" opacity="0.85" />
+<circle cx="792.32" cy="156" r="7" fill="#0f172a" />
+<text x="802.50" y="160" class="value">śr. 1.129 żąd./s</text>
+<text x="24" y="202" class="label">reactive-jvm</text>
+<line x1="791.00" y1="198" x2="792.15" y2="198" stroke="#94a3b8" stroke-width="2" />
+<circle cx="791.00" cy="193.00" r="5" fill="#f59e0b" opacity="0.85" />
+<circle cx="791.51" cy="198.00" r="5" fill="#f59e0b" opacity="0.85" />
+<circle cx="792.15" cy="203.00" r="5" fill="#f59e0b" opacity="0.85" />
+<circle cx="791.55" cy="198" r="7" fill="#0f172a" />
+<text x="802.15" y="202" class="value">śr. 1.128 żąd./s</text>
+<text x="24" y="244" class="label">servlet-platform-native</text>
+<line x1="707.54" y1="240" x2="709.80" y2="240" stroke="#94a3b8" stroke-width="2" />
+<circle cx="707.54" cy="235.00" r="5" fill="#60a5fa" opacity="0.85" />
+<circle cx="709.51" cy="240.00" r="5" fill="#60a5fa" opacity="0.85" />
+<circle cx="709.80" cy="245.00" r="5" fill="#60a5fa" opacity="0.85" />
+<circle cx="708.95" cy="240" r="7" fill="#0f172a" />
+<text x="719.80" y="244" class="value">śr. 0.962 żąd./s</text>
+<text x="24" y="286" class="label">servlet-virtual-native</text>
+<line x1="717.05" y1="282" x2="718.17" y2="282" stroke="#94a3b8" stroke-width="2" />
+<circle cx="717.05" cy="277.00" r="5" fill="#4ade80" opacity="0.85" />
+<circle cx="717.79" cy="282.00" r="5" fill="#4ade80" opacity="0.85" />
+<circle cx="718.17" cy="287.00" r="5" fill="#4ade80" opacity="0.85" />
+<circle cx="717.67" cy="282" r="7" fill="#0f172a" />
+<text x="728.17" y="286" class="value">śr. 0.979 żąd./s</text>
+<text x="24" y="328" class="label">reactive-native</text>
+<line x1="707.04" y1="324" x2="709.21" y2="324" stroke="#94a3b8" stroke-width="2" />
+<circle cx="707.04" cy="319.00" r="5" fill="#fbbf24" opacity="0.85" />
+<circle cx="707.38" cy="324.00" r="5" fill="#fbbf24" opacity="0.85" />
+<circle cx="709.21" cy="329.00" r="5" fill="#fbbf24" opacity="0.85" />
+<circle cx="707.87" cy="324" r="7" fill="#0f172a" />
+<text x="719.21" y="328" class="value">śr. 0.960 żąd./s</text>
+<text x="24" y="374" class="hint">Czarny punkt oznacza średnią.</text>
+</svg>

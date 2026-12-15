@@ -1,0 +1,13 @@
+spring:
+  threads:
+    virtual:
+      enabled: false
+
+server:
+  tomcat:
+    threads:
+      max: ${SERVER_TOMCAT_THREADS_MAX:20}
+      min-spare: ${SERVER_TOMCAT_THREADS_MIN_SPARE:${SERVER_TOMCAT_THREADS_MAX:20}}
+
+app:
+  mode: platform

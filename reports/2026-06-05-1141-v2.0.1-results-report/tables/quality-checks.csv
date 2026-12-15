@@ -1,0 +1,20 @@
+severity,campaign_kind,calibration,campaign_id,scenario,variant,repeat,check,details
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-06-mixed-workload,reactive-native,1,low-rss-samples,Only 3 measured RSS samples.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-06-mixed-workload,reactive-native,2,low-rss-samples,Only 3 measured RSS samples.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-06-mixed-workload,reactive-native,3,low-rss-samples,Only 3 measured RSS samples.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-06-mixed-workload,servlet-platform-native,1,low-rss-samples,Only 3 measured RSS samples.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-06-mixed-workload,servlet-platform-native,2,low-rss-samples,Only 3 measured RSS samples.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-06-mixed-workload,servlet-platform-native,3,low-rss-samples,Only 3 measured RSS samples.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-06-mixed-workload,servlet-virtual-native,1,low-rss-samples,Only 3 measured RSS samples.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-06-mixed-workload,servlet-virtual-native,2,low-rss-samples,Only 3 measured RSS samples.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-06-mixed-workload,servlet-virtual-native,3,low-rss-samples,Only 3 measured RSS samples.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-01-startup,servlet-platform-native,,high-startup-ready-cv,Startup ready-time CV is 13.0%.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-01-startup,servlet-platform-native,,high-startup-rss-cv,Startup RSS CV is 40.0%.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-01-startup,servlet-platform-native,,startup-first-repeat-startup_rss_mb-gap,First-repeat startup RSS differs from the later-repeat median by 89.9%.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-01-startup,servlet-virtual-native,,high-startup-ready-cv,Startup ready-time CV is 16.9%.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-01-startup,servlet-virtual-native,,high-startup-rss-cv,Startup RSS CV is 52.1%.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-01-startup,servlet-virtual-native,,startup-first-repeat-startup_rss_mb-gap,First-repeat startup RSS differs from the later-repeat median by 129.0%.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-01-startup,reactive-native,,high-startup-ready-cv,Startup ready-time CV is 22.9%.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-01-startup,reactive-native,,high-startup-rss-cv,Startup RSS CV is 61.1%.
+warning,baseline,false,2026-06-05-1141-v2.0.1-baseline,scenario-01-startup,reactive-native,,startup-first-repeat-startup_rss_mb-gap,First-repeat startup RSS differs from the later-repeat median by 163.4%.
+warning,steady-state,false,2026-06-05-1141-v2.0.1-steady-state-steady-state-http,scenario-03-http-fanout,reactive-native,,high-throughput-cv,Req/s CV is 20.2%.

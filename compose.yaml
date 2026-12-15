@@ -1,0 +1,292 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: thesis-postgres
+    environment:
+      POSTGRES_DB: thesisbench
+      POSTGRES_USER: thesis
+      POSTGRES_PASSWORD: thesis
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  upstream-mock:
+    build:
+      context: .
+      dockerfile: upstream-mock/Dockerfile
+    container_name: thesis-upstream-mock
+    ports:
+      - "127.0.0.1:8082:8082"
+  app-servlet-platform-startup:
+    profiles: ["bench-servlet-platform-startup"]
+    container_name: thesis-app-servlet-platform-startup
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.jvm
+    environment:
+      SPRING_PROFILES_ACTIVE: startup,platform
+      SERVER_TOMCAT_THREADS_MAX: ${SERVER_TOMCAT_THREADS_MAX:-20}
+      SERVER_TOMCAT_THREADS_MIN_SPARE: ${SERVER_TOMCAT_THREADS_MIN_SPARE:-${SERVER_TOMCAT_THREADS_MAX:-20}}
+    ports:
+      - "127.0.0.1:8080:8080"
+  app-servlet-virtual-startup:
+    profiles: ["bench-servlet-virtual-startup"]
+    container_name: thesis-app-servlet-virtual-startup
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.jvm
+    environment:
+      SPRING_PROFILES_ACTIVE: startup,virtual
+    ports:
+      - "127.0.0.1:8083:8080"
+  app-reactive-startup:
+    profiles: ["bench-reactive-startup"]
+    container_name: thesis-app-reactive-startup
+    build:
+      context: .
+      dockerfile: app-reactive/Dockerfile.jvm
+    environment:
+      SPRING_PROFILES_ACTIVE: startup
+      APP_REACTIVE_SERVER_IO_WORKER_COUNT: ${APP_REACTIVE_SERVER_IO_WORKER_COUNT:-4}
+    ports:
+      - "127.0.0.1:8081:8081"
+  app-servlet-platform-clean:
+    profiles: ["bench-servlet-platform-clean"]
+    container_name: thesis-app-servlet-platform-clean
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.jvm
+    environment:
+      SPRING_PROFILES_ACTIVE: platform
+      SERVER_TOMCAT_THREADS_MAX: ${SERVER_TOMCAT_THREADS_MAX:-20}
+      SERVER_TOMCAT_THREADS_MIN_SPARE: ${SERVER_TOMCAT_THREADS_MIN_SPARE:-${SERVER_TOMCAT_THREADS_MAX:-20}}
+    ports:
+      - "127.0.0.1:8080:8080"
+  app-servlet-virtual-clean:
+    profiles: ["bench-servlet-virtual-clean"]
+    container_name: thesis-app-servlet-virtual-clean
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.jvm
+    environment:
+      SPRING_PROFILES_ACTIVE: virtual
+    ports:
+      - "127.0.0.1:8083:8080"
+  app-reactive-clean:
+    profiles: ["bench-reactive-clean"]
+    container_name: thesis-app-reactive-clean
+    build:
+      context: .
+      dockerfile: app-reactive/Dockerfile.jvm
+    environment:
+      APP_REACTIVE_SERVER_IO_WORKER_COUNT: ${APP_REACTIVE_SERVER_IO_WORKER_COUNT:-4}
+      APP_WORKLOAD_SCHEDULER_PARALLELISM: ${APP_WORKLOAD_SCHEDULER_PARALLELISM:-4}
+    ports:
+      - "127.0.0.1:8081:8081"
+  app-servlet-platform:
+    profiles: ["bench-servlet-platform"]
+    container_name: thesis-app-servlet-platform
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.jvm
+    depends_on:
+      - postgres
+      - upstream-mock
+    environment:
+      SPRING_PROFILES_ACTIVE: dev,platform
+      SERVER_TOMCAT_THREADS_MAX: ${SERVER_TOMCAT_THREADS_MAX:-20}
+      SERVER_TOMCAT_THREADS_MIN_SPARE: ${SERVER_TOMCAT_THREADS_MIN_SPARE:-${SERVER_TOMCAT_THREADS_MAX:-20}}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thesisbench
+      SPRING_DATASOURCE_USERNAME: thesis
+      SPRING_DATASOURCE_PASSWORD: thesis
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: ${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:-10}
+      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: ${SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE:-10}
+      APP_UPSTREAM_BASE_URL: http://upstream-mock:8082
+    ports:
+      - "127.0.0.1:8080:8080"
+  app-servlet-virtual:
+    profiles: ["bench-servlet-virtual"]
+    container_name: thesis-app-servlet-virtual
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.jvm
+    depends_on:
+      - postgres
+      - upstream-mock
+    environment:
+      SPRING_PROFILES_ACTIVE: dev,virtual
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thesisbench
+      SPRING_DATASOURCE_USERNAME: thesis
+      SPRING_DATASOURCE_PASSWORD: thesis
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: ${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:-10}
+      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: ${SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE:-10}
+      APP_UPSTREAM_BASE_URL: http://upstream-mock:8082
+    ports:
+      - "127.0.0.1:8083:8080"
+  app-reactive-benchmark:
+    profiles: ["bench-reactive"]
+    container_name: thesis-app-reactive-benchmark
+    build:
+      context: .
+      dockerfile: app-reactive/Dockerfile.jvm
+    depends_on:
+      - postgres
+      - upstream-mock
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_R2DBC_URL: r2dbc:postgresql://postgres:5432/thesisbench
+      SPRING_R2DBC_USERNAME: thesis
+      SPRING_R2DBC_PASSWORD: thesis
+      SPRING_R2DBC_POOL_INITIAL_SIZE: ${SPRING_R2DBC_POOL_INITIAL_SIZE:-10}
+      SPRING_R2DBC_POOL_MAX_SIZE: ${SPRING_R2DBC_POOL_MAX_SIZE:-10}
+      APP_UPSTREAM_BASE_URL: http://upstream-mock:8082
+      APP_REACTIVE_SERVER_IO_WORKER_COUNT: ${APP_REACTIVE_SERVER_IO_WORKER_COUNT:-4}
+      APP_WORKLOAD_SCHEDULER_PARALLELISM: ${APP_WORKLOAD_SCHEDULER_PARALLELISM:-4}
+    ports:
+      - "127.0.0.1:8081:8081"
+  app-servlet-platform-startup-native:
+    profiles: ["bench-servlet-platform-startup-native"]
+    container_name: thesis-app-servlet-platform-startup-native
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.native
+      args:
+        SPRING_PROFILES_ACTIVE: startup,platform
+    environment:
+      SPRING_PROFILES_ACTIVE: startup,platform
+      SERVER_TOMCAT_THREADS_MAX: ${SERVER_TOMCAT_THREADS_MAX:-20}
+      SERVER_TOMCAT_THREADS_MIN_SPARE: ${SERVER_TOMCAT_THREADS_MIN_SPARE:-${SERVER_TOMCAT_THREADS_MAX:-20}}
+    ports:
+      - "127.0.0.1:8080:8080"
+  app-servlet-virtual-startup-native:
+    profiles: ["bench-servlet-virtual-startup-native"]
+    container_name: thesis-app-servlet-virtual-startup-native
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.native
+      args:
+        SPRING_PROFILES_ACTIVE: startup,virtual
+    environment:
+      SPRING_PROFILES_ACTIVE: startup,virtual
+    ports:
+      - "127.0.0.1:8083:8080"
+  app-reactive-startup-native:
+    profiles: ["bench-reactive-startup-native"]
+    container_name: thesis-app-reactive-startup-native
+    build:
+      context: .
+      dockerfile: app-reactive/Dockerfile.native
+      args:
+        SPRING_PROFILES_ACTIVE: startup
+    environment:
+      SPRING_PROFILES_ACTIVE: startup
+      APP_REACTIVE_SERVER_IO_WORKER_COUNT: ${APP_REACTIVE_SERVER_IO_WORKER_COUNT:-4}
+    ports:
+      - "127.0.0.1:8081:8081"
+  app-servlet-platform-clean-native:
+    profiles: ["bench-servlet-platform-clean-native"]
+    container_name: thesis-app-servlet-platform-clean-native
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.native
+      args:
+        SPRING_PROFILES_ACTIVE: platform
+    environment:
+      SPRING_PROFILES_ACTIVE: platform
+      SERVER_TOMCAT_THREADS_MAX: ${SERVER_TOMCAT_THREADS_MAX:-20}
+      SERVER_TOMCAT_THREADS_MIN_SPARE: ${SERVER_TOMCAT_THREADS_MIN_SPARE:-${SERVER_TOMCAT_THREADS_MAX:-20}}
+    ports:
+      - "127.0.0.1:8080:8080"
+  app-servlet-virtual-clean-native:
+    profiles: ["bench-servlet-virtual-clean-native"]
+    container_name: thesis-app-servlet-virtual-clean-native
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.native
+      args:
+        SPRING_PROFILES_ACTIVE: virtual
+    environment:
+      SPRING_PROFILES_ACTIVE: virtual
+    ports:
+      - "127.0.0.1:8083:8080"
+  app-reactive-clean-native:
+    profiles: ["bench-reactive-clean-native"]
+    container_name: thesis-app-reactive-clean-native
+    build:
+      context: .
+      dockerfile: app-reactive/Dockerfile.native
+    environment:
+      APP_REACTIVE_SERVER_IO_WORKER_COUNT: ${APP_REACTIVE_SERVER_IO_WORKER_COUNT:-4}
+      APP_WORKLOAD_SCHEDULER_PARALLELISM: ${APP_WORKLOAD_SCHEDULER_PARALLELISM:-4}
+    ports:
+      - "127.0.0.1:8081:8081"
+  app-servlet-platform-native:
+    profiles: ["bench-servlet-platform-native"]
+    container_name: thesis-app-servlet-platform-native
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.native
+      args:
+        SPRING_PROFILES_ACTIVE: dev,platform
+    depends_on:
+      - postgres
+      - upstream-mock
+    environment:
+      SPRING_PROFILES_ACTIVE: dev,platform
+      SERVER_TOMCAT_THREADS_MAX: ${SERVER_TOMCAT_THREADS_MAX:-20}
+      SERVER_TOMCAT_THREADS_MIN_SPARE: ${SERVER_TOMCAT_THREADS_MIN_SPARE:-${SERVER_TOMCAT_THREADS_MAX:-20}}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thesisbench
+      SPRING_DATASOURCE_USERNAME: thesis
+      SPRING_DATASOURCE_PASSWORD: thesis
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: ${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:-10}
+      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: ${SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE:-10}
+      APP_UPSTREAM_BASE_URL: http://upstream-mock:8082
+    ports:
+      - "127.0.0.1:8080:8080"
+  app-servlet-virtual-native:
+    profiles: ["bench-servlet-virtual-native"]
+    container_name: thesis-app-servlet-virtual-native
+    build:
+      context: .
+      dockerfile: app-servlet/Dockerfile.native
+      args:
+        SPRING_PROFILES_ACTIVE: dev,virtual
+    depends_on:
+      - postgres
+      - upstream-mock
+    environment:
+      SPRING_PROFILES_ACTIVE: dev,virtual
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thesisbench
+      SPRING_DATASOURCE_USERNAME: thesis
+      SPRING_DATASOURCE_PASSWORD: thesis
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: ${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:-10}
+      SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: ${SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE:-10}
+      APP_UPSTREAM_BASE_URL: http://upstream-mock:8082
+    ports:
+      - "127.0.0.1:8083:8080"
+  app-reactive-native:
+    profiles: ["bench-reactive-native"]
+    container_name: thesis-app-reactive-native
+    build:
+      context: .
+      dockerfile: app-reactive/Dockerfile.native
+      args:
+        SPRING_PROFILES_ACTIVE: dev
+    depends_on:
+      - postgres
+      - upstream-mock
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_R2DBC_URL: r2dbc:postgresql://postgres:5432/thesisbench
+      SPRING_R2DBC_USERNAME: thesis
+      SPRING_R2DBC_PASSWORD: thesis
+      SPRING_R2DBC_POOL_INITIAL_SIZE: ${SPRING_R2DBC_POOL_INITIAL_SIZE:-10}
+      SPRING_R2DBC_POOL_MAX_SIZE: ${SPRING_R2DBC_POOL_MAX_SIZE:-10}
+      APP_UPSTREAM_BASE_URL: http://upstream-mock:8082
+      APP_REACTIVE_SERVER_IO_WORKER_COUNT: ${APP_REACTIVE_SERVER_IO_WORKER_COUNT:-4}
+      APP_WORKLOAD_SCHEDULER_PARALLELISM: ${APP_WORKLOAD_SCHEDULER_PARALLELISM:-4}
+    ports:
+      - "127.0.0.1:8081:8081"
+
+volumes:
+  postgres_data:

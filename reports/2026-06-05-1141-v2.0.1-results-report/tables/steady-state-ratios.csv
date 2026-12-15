@@ -1,0 +1,22 @@
+scenario,relation,metric,value,interpretation
+scenario-03-http-fanout,virtual/platform JVM,req_s_avg,7.637x,"Przewaga utrzymuje się w dłuższym pomiarze HTTP, więc nie wynika wyłącznie z krótkiej rozgrzewki."
+scenario-03-http-fanout,reactive/platform JVM,req_s_avg,8.975x,"Przewaga utrzymuje się w dłuższym pomiarze HTTP, więc nie wynika wyłącznie z krótkiej rozgrzewki."
+scenario-03-http-fanout,virtual/platform native,req_s_avg,6.686x,"Przewaga utrzymuje się w dłuższym pomiarze HTTP, więc nie wynika wyłącznie z krótkiej rozgrzewki."
+scenario-03-http-fanout,reactive/platform native,req_s_avg,6.450x,"Przewaga utrzymuje się w dłuższym pomiarze HTTP, więc nie wynika wyłącznie z krótkiej rozgrzewki."
+scenario-03-http-fanout,native/JVM platform,req_s_avg,0.989x,Wynik jest zbliżony; steady-state ogranicza interpretację przewagi w tej relacji.
+scenario-03-http-fanout,native/JVM virtual,req_s_avg,0.866x,W dłuższym pomiarze relacja wypada słabiej niż wariant odniesienia.
+scenario-03-http-fanout,native/JVM reactive,req_s_avg,0.711x,W dłuższym pomiarze relacja wypada słabiej niż wariant odniesienia.
+scenario-04-cpu-bound,virtual/platform JVM,req_s_avg,1.001x,"Wynik bliski 1.0x potwierdza, że model współbieżności nie zwiększa dostępnej mocy CPU."
+scenario-04-cpu-bound,reactive/platform JVM,req_s_avg,1.000x,"Wynik bliski 1.0x potwierdza, że model współbieżności nie zwiększa dostępnej mocy CPU."
+scenario-04-cpu-bound,virtual/platform native,req_s_avg,1.018x,"Wynik bliski 1.0x potwierdza, że model współbieżności nie zwiększa dostępnej mocy CPU."
+scenario-04-cpu-bound,reactive/platform native,req_s_avg,0.998x,"Wynik bliski 1.0x potwierdza, że model współbieżności nie zwiększa dostępnej mocy CPU."
+scenario-04-cpu-bound,native/JVM platform,req_s_avg,0.852x,Native Image pozostaje wolniejszy od JVM/JIT w pracy procesorowej.
+scenario-04-cpu-bound,native/JVM virtual,req_s_avg,0.867x,Native Image pozostaje wolniejszy od JVM/JIT w pracy procesorowej.
+scenario-04-cpu-bound,native/JVM reactive,req_s_avg,0.851x,Native Image pozostaje wolniejszy od JVM/JIT w pracy procesorowej.
+scenario-05-memory-bound,virtual/platform JVM,req_s_avg,1.369x,"Przewaga VT utrzymuje się także po dłuższej rozgrzewce, ale nie wynika bezpośrednio z większej mocy pamięciowej."
+scenario-05-memory-bound,reactive/platform JVM,req_s_avg,0.915x,Wynik jest zbliżony i nie powinien być traktowany jako wyraźna przewaga.
+scenario-05-memory-bound,virtual/platform native,req_s_avg,1.719x,"Przewaga VT utrzymuje się także po dłuższej rozgrzewce, ale nie wynika bezpośrednio z większej mocy pamięciowej."
+scenario-05-memory-bound,reactive/platform native,req_s_avg,1.022x,Wynik jest zbliżony i nie powinien być traktowany jako wyraźna przewaga.
+scenario-05-memory-bound,native/JVM platform,req_s_avg,0.263x,Dłuższy pomiar potwierdza przewagę JVM/JIT w obciążeniu alokacyjnym.
+scenario-05-memory-bound,native/JVM virtual,req_s_avg,0.331x,Dłuższy pomiar potwierdza przewagę JVM/JIT w obciążeniu alokacyjnym.
+scenario-05-memory-bound,native/JVM reactive,req_s_avg,0.294x,Dłuższy pomiar potwierdza przewagę JVM/JIT w obciążeniu alokacyjnym.
